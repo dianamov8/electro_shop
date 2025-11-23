@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Магазин електроніки</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{% url 'index' %}" class="nav-link">Всі товари</a>
+        {% for cat in categories %}
+            <a href="{% url 'category_products' cat.id %}"
+               class="nav-link {% if cat.id == category.id %}active{% endif %}">
+               {{ cat.name }}
+            </a>
+        {% endfor %}
+        <a href="{% url 'cart' %}" class="nav-link">Кошик</a>
+    </nav>
+{% block content %}
+{% endblock content %}
+<style>
+    body {
+        margin: 20px;
+        background: linear-gradient(#c7feff, #ffffff 20%);
+        background-attachment: fixed;
+    }
+    .navbar{
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-around;
+        gap: 20px;
+        background: none;
+    }
+    .nav_container{
+        display: flex;
+        justify-content: center;
+    }
+    .hero-nav-patt1 {
+        display: flex;
+        justify-content: space-around;
+        gap: 25px;
+        margin-bottom: 40px;
+        width: 100%;
+    }
+    .product-detail-card {
+        display: inline-flex;
+    }
+</style>
+</body>
+</html>

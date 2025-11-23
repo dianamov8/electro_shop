@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ category.name }}</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{% url 'index' %}" class="nav-link">Всі товари</a>
+<!--        {% for cat in categories %}-->
+<!--            <a href="{% url 'category_products' cat.id %}"-->
+<!--               class="nav-link {% if cat.id == category.id %}active{% endif %}">-->
+<!--               {{ cat.name }}-->
+<!--            </a>-->
+<!--        {% endfor %}-->
+        <a href="{% url 'cart' %}" class="nav-link">Кошик</a>
+    </nav>
+
+    <main class="container">
+        <h1>{{ category.name }}</h1>
+        <div class="product-grid">
+        {% for product in products %}
+            <a href="{% url 'product_detail' product.id %}" class="product-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <img src="{% static 'shop/img/no-image.png' %}" alt="Немає фото">
+                {% endif %}
+                <h3>{{ product.name }}</h3>
+                <p class="price">{{ product.price }} грн</p>
+                {% if product.stock > 0 %}
+                    <p class="in-stock">В наявності</p>
+                {% else %}
+                    <p class="out-stock">Немає в наявності</p>
+                {% endif %}
+            </a>
+        {% empty %}
+        <p>Товарів ще немає 🙁</p>
+        {% endfor %}
+        </div>
+    </main>
+    <style>
+        body {
+            margin: 20px;
+            background-image: linear-gradient(#c7feff, #ffffff 20%);
+            background-attachment: fixed;
+        }
+        .container{
+            text-align: center;
+        }
+        .container h1{
+            margin-bottom: 50px;
+            margin-top: 50px;
+        }
+        .navbar{
+            background: none;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+        }
+        .product-card {
+            width: 300px;
+        }
+        .product-grid{
+            display: flex;
+            justify-content: center;
+        }
+
+    </style>
+</body>
+</html>

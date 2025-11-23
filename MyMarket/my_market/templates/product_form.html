@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<header>
+    <nav>
+        <ul>
+            <h1>My market</h1>
+            <li> <a href="{% url 'home' %}"> home</a> </li>
+            <li> <a href="#"> about us</a> </li>
+            <li> <a href="{% url 'cart' %}"> cart</a> </li>
+            <li> <a href="{% url 'add_category' %}"> add category</a> </li>
+        </ul>
+    </nav>
+</header>
+
+
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Категорія</label>
+    {{ form.category }}
+
+    <label>Назва товару</label>
+    {{ form.name }}
+
+    <label>Опис </label>
+    {{ form.description }}
+
+    <label> Ціна</label>
+    {{ form.price }}
+
+    <label>Фотографія</label>
+    {{ form.image }}
+
+    <button type="submit"> Додати </button>
+</form>
+
+
+</body>
+</html>

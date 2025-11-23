@@ -1,0 +1,73 @@
+{% extends "pattern1.html" %}
+{% block content %}
+<div class="main">
+    <h1> Замовлення </h1>
+    {% if error_list %}
+            <div>
+                {% for error in error_list %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}
+            </div>
+    {% endif %}
+    <div class="form_container">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit"> Замовити </button>
+        </form>
+    </div>
+</div>
+<style>
+    body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-image: linear-gradient(#c7feff, #ffffff 40.34%);
+            background-attachment: fixed;
+        }
+        .main{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .error {
+            color: red;
+            margin-bottom: 10px;
+        }
+        .form_container {
+            background-image: linear-gradient(0deg,rgba(199, 254, 255, 1) 0%, rgba(253, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 75%, rgba(199, 254, 255, 1) 100%),
+            linear-gradient(to right, rgba(235, 255, 255, 1) 0%, rgba(252, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 75%, rgba(235, 255, 255, 1) 100%);
+            width: 250px;
+            display: flex;
+            justify-content: center;
+            border-radius: 30px;
+            margin-top: 50px;
+            padding-top: 9px;
+        }
+        p label{
+            margin-left:5px;
+        }
+        input {
+            display: block;
+            margin-bottom: 15px;
+            margin-top: 5px;
+            padding: 5px;
+            border-radius: 10px;
+            border: 1px solid rgb(194, 253, 255);
+            width: 160px;
+        }
+        button {
+            padding: 6px 12px;
+            background: #a1b980;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background: #759876;
+            transition: 1s;
+        }
+</style>
+
+{% endblock content %}

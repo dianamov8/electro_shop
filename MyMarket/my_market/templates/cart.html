@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cart</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="{% url 'index' %}" class="nav-link">Всі товари</a>
+        {% for cat in categories %}
+            <a href="{% url 'category_products' cat.id %}"
+               class="nav-link {% if cat.id == category.id %}active{% endif %}">
+               {{ cat.name }}
+            </a>
+        {% endfor %}
+        <a href="{% url 'reg' %}" class="nav-link">Реєстрація</a>
+    </nav>
+</header>
+
+<div class="main-text">
+    {% if total_amount > 0 %}
+        <h2>Кількість предметів в кошику {{ total_amount }}</h2>
+    {% else %}
+        <h2>Ваш кошик пустий! </h2>
+    {% endif %}
+    {% if total_price > 0 %}
+    <h2> Сума: {{ total_price }} </h2>
+</div>
+
+{% if carts %}
+
+{% for cart in carts %}
+<section>
+    <div class="product-detail-card">
+        <img src="{{ cart.image.url }}" alt="photo">
+        <div class="product-info">
+            <h1>{{ cart.name }}</h1>
+            <p class="description">{{ cart.description }}</p>
+            <p class="price">{{ cart.price }}</p>
+            <div class="amount-container">
+                {% for name, a in amount.items %}
+                {% if name == cart.name %}
+                <h2> {{ a }} </h2>
+                {% endif %}
+                {% endfor %}
+                <div class="amount-form-container">
+                    <form method="post" action="{% url 'del_f_c' %}" class="form-amount">
+                        {% csrf_token %}
+                        <input type="hidden" name="prod_id"  value="{{cart.id}}">
+                        <button type="submit">-</button>
+                    </form>
+                    <form method="post" action="{% url 'add_t_c' %}" class="form-amount">
+                            {% csrf_token %}
+                        <input type="hidden" name="prod_id" value="{{cart.id}}">
+                        <button type="submit">+</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endfor %}
+{% endif %}
+<div class="subscribe-button">
+    <form method="post" action="{% url 'make_order' %}">
+        {% csrf_token %}
+        <button type="button" onclick="window.location.href='{% url 'make_order' %}'"> Оформити замовлення </button>
+        {% endif %}
+    </form>
+</div>
+<style>
+    body {
+        margin: 20px;
+        background-image: linear-gradient(#c7feff, #ffffff 40.34%);
+        background-attachment: fixed;
+    }
+    .navbar{
+        background: none;
+        padding: 12px 20px;
+        justify-content: space-around;
+        gap: 20px;
+    }
+    .main-text {
+        margin-top: 30px;
+        display: flex;
+        justify-content: space-around;
+    }
+    .amount-container{
+        margin-top: 70px;
+        display: flex;
+        flex-direction: column;
+        width: 100px;
+        align-items: center;
+    }
+    .amount-form-container{
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+    }
+    .description{
+        width: auto;
+        font-size: 1.5rem;
+    }
+    .form-amount button{
+        width: 25px;
+        height: 25px;
+        cursor: pointer;
+        background: #00cccc;
+        transition: 0.3s;
+        border: none;
+        border-radius: 5px;
+    }
+    .subscribe-button{
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+    }
+    .subscribe-button button{
+        background: #00cccc;
+        color: white;
+        padding: 14px 30px;
+        border: none;
+        border-radius: 30px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 20px;
+        display: inline-block;
+    }
+    .subscribe-button button:hover {
+        background: #009999;
+        transform: translateY(-2px);
+    }
+    .product-detail-card {
+        display: inline-flex;
+    }
+    section {
+        display: flex;
+        justify-content: center;
+    }
+    .product-detail-card {
+        margin-top: 30px;
+        display: inline-flex;
+    }
+    .product-detail-card img{
+        background: #fff;
+    }
+</style>
+
+</body>
+</html>

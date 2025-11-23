@@ -1,0 +1,234 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f9ffff; /* ніжний білий з бірюзовим відтінком */
+    background: linear-gradient(#c7feff, #ffffff 40.34%);
+}
+
+/* 🔹 Hero */
+
+
+.hero-content {
+    max-width: 900px;
+    width: 100%;
+}
+
+/* 🔹 Навігація в hero */
+.hero-nav {
+    display: flex;
+    justify-content: space-around;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.hero-nav .nav-link {
+    color: #006d6d;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.hero-nav .nav-link:hover {
+    color: #00aaaa;
+}
+
+/* 🔹 Текст у hero */
+.hero-text h1 {
+    font-size: 3rem;
+    margin: 0 0 10px;
+    color: #004d4d;
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: #006d6d;
+}
+
+/* 🔹 Кнопка головна */
+.btn-primary {
+    background: #00cccc;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #009999;
+}
+
+/* 🔹 Секція з товарами */
+.product-section {
+    padding: 50px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.product-section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2rem;
+    color: #004d4d;
+}
+
+/* 🔹 Сітка товарів */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 170, 170, 0.1);
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0, 170, 170, 0.2);
+}
+
+.product-card img {
+    max-width: 100%;
+    height: 160px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    border-radius: 10px;
+}
+
+.product-card h3 {
+    font-size: 1.2rem;
+    margin: 10px 0;
+    color: #004d4d;
+}
+
+.price {
+    font-weight: bold;
+    color: #00aaaa;
+    margin-bottom: 10px;
+}
+
+.in-stock {
+    color: #009966;
+    font-weight: bold;
+}
+
+.out-stock {
+    color: #cc4444;
+    font-weight: bold;
+}
+
+/* 🔹 Navbar (для категорійної сторінки) */
+.navbar {
+    padding: 12px 20px;
+    display: flex;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-link {
+    color: #004d4d;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-link:hover {
+    color: #00aaaa;
+}
+
+/* 🔹 Сторінка одного товару */
+.product-detail {
+    padding: 50px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.product-detail-card {
+    display: flex;
+    gap: 40px;
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0, 170, 170, 0.1);
+}
+
+.product-detail-card img {
+    width: auto;
+    height: 350px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #f0ffff;
+    padding: 10px;
+}
+
+.product-info {
+    flex: 1;
+}
+
+.product-info h1 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #004d4d;
+}
+
+.product-info .price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #00aaaa;
+    margin-bottom: 15px;
+}
+
+.product-info .in-stock {
+    color: #009966;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.product-info .out-stock {
+    color: #cc4444;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.product-info .description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* 🔹 Кнопка кошика */
+.btn-cart {
+    background: #00cccc;
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 20px;
+    display: inline-block;
+}
+
+.btn-cart:hover {
+    background: #009999;
+    transform: translateY(-2px);
+}
+
+.btn-cart.disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}

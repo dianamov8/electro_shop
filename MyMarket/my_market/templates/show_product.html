@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ product.name }}</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="{% url 'index' %}" class="nav-link">Головна</a>
+        {% for category in categories %}
+            <a href="{% url 'category_products' category.id %}" class="nav-link">{{ category.name }}</a>
+        {% endfor %}
+        <a href="{% url 'cart' %}" class="nav-link">Кошик</a>
+    </nav>
+
+    <div class="product-detail">
+        <div class="product-detail-card">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <img src="{% static 'shop/img/no-image.png' %}" alt="Немає фото">
+            {% endif %}
+            <div class="product-info">
+                <h1>{{ product.name }}</h1>
+                <p class="price">{{ product.price }} грн</p>
+                {% if product.stock > 0 %}
+                    <p class="in-stock">✅ В наявності</p>
+                {% else %}
+                    <p class="out-stock">❌ Немає в наявності</p>
+                {% endif %}
+                <p class="description">{{ product.description }}</p>
+                {% if product.stock > 0 %}
+                <form method="post" action="{% url 'add_prod' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="prod_id" value="{{ product.id }}">
+                    <button class="btn-cart" type="submit">🛒 Додати у кошик</button>
+                </form>
+                {% else %}
+                    <button class="btn-cart disabled" disabled>❌ Недоступно</button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <style>
+        body {
+                margin: 20px;
+                background: linear-gradient(#c7feff, #ffffff 20%);
+                background-attachment: fixed;
+            }
+        .navbar{
+            background: none;
+            padding: 12px 20px;
+            justify-content: space-around;
+            gap: 20px;
+        }
+        .product-detail-card img{
+            background: #fff;
+        }
+    </style>
+</body>
+</html>
